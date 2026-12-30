@@ -1,0 +1,9 @@
+#!/bin/sh
+# Answers the uptime check of github.com/ofurkancoban/ofurkan.co: one line "<HTTP status> <url>"
+# per site, asked from nginx on this machine. Cloudflare's Bot Fight Mode refuses GitHub's runners
+# and cannot be skipped, so they ask here over SSH. Takes no input: it is the only command its
+# SSH key may run.
+for host in ofurkan.co www.ofurkan.co aeds-rag-assistant.ofurkan.co pdftranslator.ofurkan.co pdfnotes.ofurkan.co quarto2pdf.ofurkan.co; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 --retry 1 --retry-delay 2 --resolve "$host:443:127.0.0.1" "https://$host/")
+  echo "${code:-000} https://$host/"
+done
