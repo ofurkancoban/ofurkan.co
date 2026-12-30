@@ -52,7 +52,10 @@ export function stars(p: number) {
 }
 
 export function fit(days: Day[], spec: Spec): Fit {
-  const months = [...new Set(days.map((d) => d.date.slice(0, 7)))];
+  // Months of the days that enter the regression. With the lag the first day drops out; when it is
+  // the only day of its month (the calendar starts on the last of a month), that month would stay
+  // as the omitted category and the other dummies would add up to the constant.
+  const months = [...new Set((spec.lag ? days.slice(1) : days).map((d) => d.date.slice(0, 7)))];
   const names: string[] = ["Constant"];
   if (spec.weekdays) names.push(...WEEKDAY_ROWS);
   if (spec.trend) names.push("Trend (per 100 days)");
